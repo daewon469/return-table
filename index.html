@@ -2,247 +2,175 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<title>분양 수익률 분석기</title>
+<meta name="claude:search" content="분양 부동산의 투자수익률을 계산하는 앱입니다. 분양가, 보증금, 월세, 대출, 금리를 입력하면 실투자금과 수익률이 나오고, 소득·DSR로 대출 가능 금액도 추정합니다. 분석 결과는 제목, 닉네임, 저장일과 함께 저장됩니다. 부동산 수익률 계산기와 비슷합니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="icon" href="icons/icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>평택세교 한양아이클래스 지역주택조합</title>
-<meta name="claude:search" content="평택 세교지구 한양아이클래스 지역주택조합의 안내 홈페이지입니다. 조합 소개, 사업 개요, 가입 절차, 가입 전 확인사항, 자주 묻는 질문, 공지사항, 상담 문의를 한 페이지에 담았습니다. 단정한 청록과 황동색 톤의 부동산·주거 안내 사이트입니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f7f3;--surface:#ffffff;--ink:#17262b;--muted:#5b6b70;--line:#d9ddd5;
-  --teal:#0e5a58;--teal-ink:#ffffff;--brass:#b98a2c;--soft:#e8eeea;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1a1d;--surface:#16262a;--ink:#eaf0ed;--muted:#9fb0b2;--line:#2b3d41;
-  --teal:#5fc4bd;--teal-ink:#0b1a1c;--brass:#d9ae55;--soft:#1b2f33;color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0f1a1d;--surface:#16262a;--ink:#eaf0ed;--muted:#9fb0b2;--line:#2b3d41;
-  --teal:#5fc4bd;--teal-ink:#0b1a1c;--brass:#d9ae55;--soft:#1b2f33;color-scheme:dark;}
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1b2a27;--sub:#5e6f6b;--line:#d9e0de;--accent:#0f6b5c;--accent-ink:#fff;--warn:#b4491f;--soft:#e5f1ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121917;--card:#1b2522;--ink:#e6efec;--sub:#97aaa5;--line:#2e3b37;--accent:#4cc3ac;--accent-ink:#0b1a16;--warn:#f0905f;--soft:#203632}}
+:root[data-theme="dark"]{--bg:#121917;--card:#1b2522;--ink:#e6efec;--sub:#97aaa5;--line:#2e3b37;--accent:#4cc3ac;--accent-ink:#0b1a16;--warn:#f0905f;--soft:#203632}
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;line-height:1.35;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{font-family:"Noto Serif KR",serif;font-weight:800;text-decoration:none;font-size:15px;line-height:1.3}
-nav{display:flex;gap:20px;font-size:14px;overflow-x:auto}
-nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
-nav a:hover{color:var(--teal)}
-@media(max-width:640px){nav{display:none}}
-/* hero */
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(30px,5.4vw,52px);font-weight:800;letter-spacing:-.02em}
-.hero p{color:var(--muted);max-width:34em;margin:20px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--teal);cursor:pointer;font-family:inherit}
-.btn.p{background:var(--teal);color:var(--teal-ink)}
-.btn.s{background:transparent;color:var(--teal)}
-/* 필지 도면 */
-.plot{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
-.plot svg{display:block;width:100%;height:auto}
-.plot figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-section h2{font-size:clamp(24px,3.6vw,32px);margin-bottom:10px}
-.lead{color:var(--muted);max-width:40em;margin:0 0 32px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-@media(max-width:720px){.two{grid-template-columns:1fr}}
-/* 개요 표 */
-dl.spec{margin:0;border-top:2px solid var(--ink)}
-dl.spec div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
-dl.spec dt{color:var(--muted);font-weight:500}
-dl.spec dd{margin:0;font-weight:500}
-@media(max-width:480px){dl.spec div{grid-template-columns:100px 1fr}}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
-/* 절차 */
-ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
-ol.steps li{counter-increment:s;padding:0 14px 0 0;position:relative}
-ol.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--teal-ink);font-weight:700;margin-bottom:12px;position:relative;z-index:1}
-ol.steps li::after{content:"";position:absolute;top:17px;left:34px;right:0;height:2px;background:var(--line)}
-ol.steps li:last-child::after{display:none}
-ol.steps b{display:block;margin-bottom:4px}
-ol.steps span{font-size:14px;color:var(--muted);display:block;line-height:1.6}
-@media(max-width:820px){
-  ol.steps{grid-template-columns:1fr;gap:20px}
-  ol.steps li{padding:0 0 0 48px}
-  ol.steps li::before{position:absolute;left:0;top:0;margin:0}
-  ol.steps li::after{top:34px;left:16px;right:auto;bottom:-20px;width:2px;height:auto}
-}
-/* 확인사항 */
-.check{background:var(--soft);border-left:4px solid var(--brass);border-radius:0 6px 6px 0;padding:24px 26px}
-.check h3{font-size:19px;margin-bottom:10px}
-.check ul{margin:0;padding-left:20px}
-.check li{margin:6px 0}
-/* FAQ */
-details{border-bottom:1px solid var(--line);padding:4px 0}
-details:first-of-type{border-top:2px solid var(--ink)}
-summary{cursor:pointer;padding:14px 4px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{margin:0 4px 16px;color:var(--muted)}
-/* 공지 */
-.news{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.news li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
-.news time{color:var(--muted);font-size:14px}
-/* 폼 */
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:500;font-size:14px}
-input,select,textarea{font:inherit;padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
-textarea{min-height:96px;resize:vertical}
-.info{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px}
-.info p{margin:6px 0}
-.big{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:800;color:var(--teal)}
-#msg{font-weight:700;color:var(--teal);min-height:1.5em}
-footer{padding:36px 0 48px;font-size:13px;color:var(--muted)}
-footer p{margin:4px 0;max-width:60em}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;font-size:15px}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 12px}
+.lead{color:var(--sub);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid{grid-template-columns:1.1fr .9fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f .w{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hero{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:18px;margin-bottom:16px}
+.hero small{opacity:.85;display:block}
+.hero b{font-size:34px;letter-spacing:-.02em}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}
+.kv span{color:var(--sub)}
+.kv b{text-align:right}
+.neg{color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:9px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600}
+button.ghost{background:transparent;color:var(--accent)}
+button.sm{padding:5px 10px;font-size:13px}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:4px;padding:1px 7px;font-size:12px;margin-right:4px}
+.rec{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px}
+.rec h3{margin:0 0 4px;font-size:15px}
+.rec .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.warnbox{background:var(--soft);border-radius:6px;padding:8px 10px;margin-top:10px;font-size:13px}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top">평택세교 한양아이클래스<br>지역주택조합</a>
-    <nav aria-label="주요 메뉴">
-      <a href="#about">조합 소개</a><a href="#project">사업 개요</a><a href="#process">가입 절차</a>
-      <a href="#check">확인사항</a><a href="#faq">자주 묻는 질문</a><a href="#news">공지</a><a href="#contact">상담 문의</a>
-    </nav>
-  </div>
-</header>
+<main>
+<h1>분양 수익률 분석기</h1>
+<p class="lead">분양가와 임대·대출 조건을 입력하면 실투자금과 수익률이 바로 계산됩니다. 모든 금액 단위는 만원입니다.</p>
 
-<main id="top">
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1>내 집 마련을<br>조합원이 함께 만듭니다</h1>
-    <p>평택 세교지구에 들어서는 한양아이클래스 지역주택조합의 공식 안내 페이지입니다. 사업 진행 상황과 가입 절차를 투명하게 공개합니다.</p>
-    <div class="btns"><a class="btn p" href="#contact">상담 신청</a><a class="btn s" href="#check">가입 전 확인사항</a></div>
-  </div>
-  <figure class="plot" style="margin:0">
-    <svg viewBox="0 0 320 220" role="img" aria-label="필지를 나눈 단지 배치 개념도">
-      <rect x="8" y="8" width="304" height="204" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
-      <g fill="var(--soft)" stroke="var(--teal)" stroke-width="1.5">
-        <rect x="28" y="28" width="82" height="62"/><rect x="120" y="28" width="82" height="62"/><rect x="212" y="28" width="82" height="62"/>
-        <rect x="28" y="122" width="126" height="62"/><rect x="164" y="122" width="130" height="62"/>
-      </g>
-      <g fill="var(--teal)"><rect x="40" y="40" width="22" height="38"/><rect x="132" y="40" width="22" height="38"/><rect x="224" y="40" width="22" height="38"/><rect x="48" y="134" width="22" height="38"/><rect x="184" y="134" width="22" height="38"/></g>
-      <rect x="28" y="96" width="266" height="20" fill="none"/>
-      <line x1="28" y1="106" x2="294" y2="106" stroke="var(--brass)" stroke-width="2" stroke-dasharray="8 5"/>
-    </svg>
-    <figcaption>단지 배치 개념도 (예시 이미지)</figcaption>
-  </figure>
-</div></div>
+<section>
+<h2>기록 정보</h2>
+<div class="f">
+<div><label>분석 제목</label><input id="title" placeholder="예) 평택 고덕 오피스텔 A동 1204호"></div>
+<div><label>닉네임</label><input id="nick" placeholder="이용자 닉네임"></div>
+<div><label>물건 유형</label><select id="type"></select></div>
+<div><label>분양 구분</label><select id="kind"><option>신규 분양</option><option>미분양 할인</option></select></div>
+</div>
+</section>
 
-<section id="about"><div class="wrap">
-  <h2>조합 소개</h2>
-  <p class="lead">지역주택조합은 같은 지역에 사는 무주택자 등이 조합을 만들어 직접 토지를 확보하고 주택을 짓는 방식입니다.</p>
-  <div class="two">
-    <div><h3>조합원이 주인입니다</h3><p>업무대행사에 맡기더라도 의사결정은 조합원 총회에서 이루어집니다. 총회 자료와 의결 결과는 이 홈페이지에 공개합니다.</p></div>
-    <div><h3>정보를 숨기지 않습니다</h3><p>토지 확보 현황, 인허가 단계, 자금 집행 내역을 정기적으로 공지하고, 열람을 요청하실 수 있습니다.</p></div>
-  </div>
-</div></section>
+<div class="grid">
+<div>
+<section><h2>분양·임대 조건</h2><div class="f" id="s1"></div></section>
+<section><h2>대출 조건</h2><div class="f" id="s2"></div>
+<div class="note" id="loanNote"></div></section>
+<section><h2>대출 가능 금액 추정</h2><div class="f" id="s3"></div>
+<div class="warnbox" id="credit"></div>
+<div style="margin-top:10px"><button class="ghost" id="applyLoan">가능 금액을 대출금액에 적용</button></div>
+<div class="note">DSR 한도와 LTV 한도 중 작은 값입니다. 실제 심사 결과와 다를 수 있으며, 금융기관 확인이 필요합니다.</div></section>
+</div>
 
-<section id="project"><div class="wrap">
-  <h2>사업 개요</h2>
-  <p class="lead">아래 내용은 안내용 예시이며, 확정된 사업계획에 맞춰 수정됩니다.</p>
-  <dl class="spec">
-    <div><dt>사업명</dt><dd>평택세교 한양아이클래스 지역주택조합</dd></div>
-    <div><dt>사업 위치</dt><dd>경기도 평택시 세교동 일원</dd></div>
-    <div><dt>사업 방식</dt><dd>지역주택조합 (조합원 직접 시행)</dd></div>
-    <div><dt>시공사</dt><dd>한양</dd></div>
-    <div><dt>공급 세대수</dt><dd>○○○세대 (조합원 ○○○세대, 일반분양 ○○세대)</dd></div>
-    <div><dt>현재 단계</dt><dd>○○ 단계 (토지 확보율 ○○%)</dd></div>
-    <div><dt>입주 예정</dt><dd>○○○○년 ○월 (인허가 일정에 따라 변동 가능)</dd></div>
-  </dl>
-  <p class="note">※ ○ 표시는 확정 후 입력할 항목입니다.</p>
-</div></section>
+<div>
+<div class="hero"><small>실투자금 대비 연 수익률 (레버리지)</small><b id="roe">-</b></div>
+<section><h2>분석 결과</h2><div id="out"></div></section>
+<section><h2>이 분석 저장</h2>
+<button id="save">분석 저장</button>
+<div class="note" id="saveMsg">저장하면 제목, 닉네임, 저장일시와 함께 아래 목록에 남습니다. 저장 내용은 이 기기의 브라우저에 보관됩니다.</div></section>
+</div>
+</div>
 
-<section id="process"><div class="wrap">
-  <h2>가입 절차</h2>
-  <p class="lead">가입은 아래 순서로 진행됩니다. 각 단계에서 충분히 설명해 드립니다.</p>
-  <ol class="steps">
-    <li><b>상담 신청</b><span>홈페이지 또는 전화로 신청</span></li>
-    <li><b>자격 확인</b><span>무주택 여부 등 조합원 자격 검토</span></li>
-    <li><b>설명 및 서류 열람</b><span>사업계획, 조합 규약, 계약서 확인</span></li>
-    <li><b>가입 계약</b><span>충분히 검토한 뒤 계약 체결</span></li>
-    <li><b>조합원 등록</b><span>총회 참여 및 공지 수신</span></li>
-  </ol>
-</div></section>
-
-<section id="check"><div class="wrap">
-  <h2>가입 전 확인사항</h2>
-  <p class="lead">지역주택조합은 사업 기간이 길고 일정이 바뀔 수 있습니다. 가입 전에 꼭 직접 확인하세요.</p>
-  <div class="check">
-    <h3>계약서에 서명하기 전에</h3>
-    <ul>
-      <li>토지 사용권원과 소유권 확보 비율은 얼마인지</li>
-      <li>사업계획승인 등 인허가가 어느 단계인지</li>
-      <li>납부 금액의 용도와 환불 조건이 계약서에 명시되어 있는지</li>
-      <li>추가 분담금이 생길 수 있는 경우와 산정 방식</li>
-      <li>조합 규약과 총회 의결 내용, 자금 집행 내역</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>자주 묻는 질문</h2>
-  <p class="lead" style="margin-bottom:20px">일반적인 안내이며, 자세한 사항은 상담 시 확인해 주세요.</p>
-  <details><summary>가입 자격이 어떻게 되나요?</summary><p>무주택 세대구성원 등 관련 법령이 정한 요건을 충족해야 합니다. 개인별 가능 여부는 상담에서 확인해 드립니다.</p></details>
-  <details><summary>탈퇴하면 납부한 금액을 돌려받을 수 있나요?</summary><p>환불 가능 여부와 시기는 조합 규약과 가입 계약서에 따릅니다. 계약 전에 해당 조항을 꼭 읽어 보세요.</p></details>
-  <details><summary>추가 분담금이 발생할 수 있나요?</summary><p>사업비 변동에 따라 발생할 수 있습니다. 산정 기준과 절차는 규약과 총회 의결에 따라 안내합니다.</p></details>
-  <details><summary>사업 진행 상황은 어디서 확인하나요?</summary><p>이 홈페이지의 공지 게시판과 조합원 총회 자료에서 확인하실 수 있습니다.</p></details>
-</div></section>
-
-<section id="news"><div class="wrap">
-  <h2>공지사항</h2>
-  <p class="lead" style="margin-bottom:20px">예시 게시물입니다. 실제 공지로 교체해 주세요.</p>
-  <ul class="news">
-    <li><time>2026.12.01</time><span>[총회] 정기 조합원 총회 개최 안내</span></li>
-    <li><time>2026.11.15</time><span>[사업] 토지 확보 현황 공개</span></li>
-    <li><time>2026.11.02</time><span>[안내] 조합 사무실 운영 시간 안내</span></li>
-  </ul>
-</div></section>
-
-<section id="contact" style="border-bottom:0"><div class="wrap">
-  <h2>상담 문의</h2>
-  <p class="lead">연락처를 남겨 주시면 순서대로 전화드립니다.</p>
-  <div class="two">
-    <form id="f" novalidate>
-      <label>이름<input name="n" autocomplete="name" required></label>
-      <label>연락처<input name="t" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
-      <label>문의 내용<textarea name="m"></textarea></label>
-      <button class="btn p" type="submit">상담 신청하기</button>
-      <div id="msg" role="status"></div>
-    </form>
-    <div class="info">
-      <p>대표 전화</p><p class="big">0000-0000</p>
-      <p>운영 시간: 평일 10:00–18:00</p>
-      <p>홍보관: 경기도 평택시 ○○○ (주소 입력)</p>
-    </div>
-  </div>
-</div></section>
+<section><h2>저장된 분석</h2><div id="list"></div></section>
 </main>
 
-<footer><div class="wrap">
-  <p><b>평택세교 한양아이클래스 지역주택조합</b></p>
-  <p>본 홈페이지의 이미지와 내용은 이해를 돕기 위한 예시이며 실제와 다를 수 있습니다. 사업 일정과 분담금은 인허가 및 총회 의결에 따라 변경될 수 있으니, 가입 전 계약서와 관련 서류를 반드시 확인하시기 바랍니다.</p>
-</div></footer>
-
 <script>
-document.getElementById('f').addEventListener('submit',function(e){
-  e.preventDefault();
-  var m=document.getElementById('msg'),n=this.n.value.trim(),t=this.t.value.trim();
-  if(!n||!t){m.textContent='이름과 연락처를 입력해 주세요.';return;}
-  m.textContent=n+'님, 상담 신청이 접수되었습니다. (데모 화면: 실제 전송은 되지 않습니다)';
-  this.reset();
-});
+const TYPES={"아파트":1.1,"도시형생활주택":1.1,"오피스텔":4.6,"생활형숙박시설":4.6,"상가":4.6,"지식산업센터":4.6};
+const S1=[["price","분양가",50000],["disc","미분양 할인율 (%)",0],["costRate","취득 부대비용률 (%)",1.1],["deposit","임대보증금",1000],["rent","월세",120],["vac","공실률 (%)",5],["opex","연 운영비·세금",200],["hold","보유기간 (년)",5],["growth","연 가격상승률 (%)",2]];
+const S2=[["loan","대출금액",30000],["rate","금리 (%)",4.5],["term","대출기간 (년)",30],["repay","상환방식",["원리금균등","만기일시(이자만)"]]];
+const S3=[["income","연소득",6000],["exist","기존대출 연 원리금",1200],["score","신용점수 (1000점)",850],["dsr","DSR 한도",["40","50"]],["cRate","신규 대출 금리 (%)",4.5],["stress","스트레스 가산금리 (%)",1.5],["cTerm","신규 대출 만기 (년)",30],["ltv","LTV 한도 (%)",70]];
+const $=id=>document.getElementById(id);
+const IDS=[];
+function build(el,spec){$(el).innerHTML=spec.map(([id,lab,d])=>{IDS.push(id);
+ const inp=Array.isArray(d)?`<select id="${id}">${d.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input id="${id}" type="number" step="any" value="${d}" inputmode="decimal">`;
+ return `<div><label for="${id}">${lab}</label>${inp}</div>`}).join("")}
+build("s1",S1);build("s2",S2);build("s3",S3);
+$("type").innerHTML=Object.keys(TYPES).map(t=>`<option>${t}</option>`).join("");
+const num=id=>parseFloat($(id).value)||0;
+function won(m){const neg=m<0;m=Math.abs(Math.round(m));const e=Math.floor(m/10000),r=m%10000;
+ return (neg?"-":"")+(e?e+"억 ":"")+(r||!e?r.toLocaleString()+"만원":"").trim()}
+const pct=v=>isFinite(v)?v.toFixed(2)+"%":"-";
+const kv=(k,v,c)=>`<div class="kv"><span>${k}</span><b class="${c||""}">${v}</b></div>`;
+function pmtM(L,r,n){const i=r/1200;return i?L*i/(1-Math.pow(1+i,-n)):L/n}
+let R={};
+function calc(){
+ const price=num("price")*(1-num("disc")/100),acq=price*num("costRate")/100,L=num("loan"),dep=num("deposit");
+ const equity=price+acq-L-dep;
+ const rentY=num("rent")*12*(1-num("vac")/100),noi=rentY-num("opex");
+ const n=num("term")*12,io=$("repay").value.startsWith("만기");
+ const mInt=L*num("rate")/1200,mPay=io?mInt:pmtM(L,num("rate"),n);
+ const yInt=mInt*12,yPay=mPay*12;
+ const cf=noi-yPay,profit=noi-yInt;
+ const grossY=price+acq?noi/(price+acq):0;
+ const roe=equity>0?profit/equity*100:NaN;
+ const sale=price*Math.pow(1+num("growth")/100,num("hold")),gain=sale-price;
+ const total=profit*num("hold")+gain,totalRate=equity>0?total/equity*100:NaN;
+ R={price,acq,equity,noi,mPay,cf,roe,grossY:grossY*100,total,totalRate};
+ $("roe").textContent=equity>0?pct(roe):"실투자금 없음";
+ $("out").innerHTML=
+  kv("실분양가",won(price))+kv("취득 부대비용",won(acq))+kv("대출금액",won(L))+kv("임대보증금",won(dep))+
+  kv("실투자금",won(equity),equity<0?"neg":"")+
+  kv("연 임대수입(공실 반영)",won(rentY))+kv("연 순영업수익 (운영비 차감)",won(noi))+
+  kv("대출 없는 수익률",pct(R.grossY))+
+  kv("월 이자",won(mInt))+kv("월 상환액"+(io?" (이자만)":" (원리금)"),won(mPay))+
+  kv("월 순현금흐름",won(cf/12),cf<0?"neg":"")+
+  kv("연 순수익 (이자 기준)",won(profit),profit<0?"neg":"")+
+  kv("회수기간 (월수익 기준)",equity>0&&profit>0?(equity/profit).toFixed(1)+"년":"-")+
+  kv(num("hold")+"년 후 예상 매도가",won(sale))+
+  kv(num("hold")+"년 총수익 (임대+시세차익)",won(total),total<0?"neg":"")+
+  kv("총수익률 / 연 환산",pct(totalRate)+" / "+pct(totalRate/num("hold")));
+ $("loanNote").textContent=io?"만기일시 상환은 원금 상환 없이 이자만 납부합니다.":"원리금균등: 매월 같은 금액으로 원금과 이자를 함께 갚습니다.";
+ credit();
+}
+let canLoan=0;
+function credit(){
+ const room=num("income")*num("dsr")/100-num("exist");
+ const r=(num("cRate")+num("stress")),i=r/1200,n=num("cTerm")*12;
+ const dsrAmt=room>0&&n>0?(i?room/12*(1-Math.pow(1+i,-n))/i:room/12*n):0;
+ const ltvAmt=R.price*num("ltv")/100;
+ canLoan=Math.max(0,Math.floor(Math.min(dsrAmt,ltvAmt)));
+ const sc=num("score"),g=sc>=900?"우수: 우대금리 협의 가능":sc>=800?"양호: 대부분 승인 가능":sc>=700?"보통: 한도 축소·금리 가산 가능":"주의: 대출 제한 가능성이 큼";
+ $("credit").innerHTML=`DSR 기준 가능액 <b>${won(dsrAmt)}</b> · LTV 기준 <b>${won(ltvAmt)}</b><br>예상 대출 가능 금액 <b>${won(canLoan)}</b><br>신용 ${sc}점 - ${g}`+(room<=0?`<br><span class="neg">기존 대출 상환액이 DSR 한도를 넘어 신규 대출이 어렵습니다.</span>`:"");
+}
+$("applyLoan").onclick=()=>{$("loan").value=canLoan;calc()};
+$("type").onchange=()=>{$("costRate").value=TYPES[$("type").value];calc()};
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+
+const KEY="yield-records-v1";let mem=[];
+function readAll(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return mem}}
+function writeAll(a){mem=a;try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+ const a=readAll();
+ $("list").innerHTML=a.length?a.map((r,k)=>`<div class="rec"><h3>${esc(r.title)}</h3>
+ <span class="tag">${esc(r.type)}</span><span class="tag">${esc(r.kind)}</span>${esc(r.nick)} · 저장일 ${esc(r.date)}
+ <div class="note">분양가 ${won(r.res.price)} · 실투자금 ${won(r.res.equity)} · 연 수익률 ${r.res.equity>0?pct(r.res.roe):"-"} · 월 현금흐름 ${won(r.res.cf/12)}</div>
+ <div class="row"><button class="sm" data-l="${k}">불러오기</button><button class="sm ghost" data-d="${k}">삭제</button></div></div>`).join(""):
+ `<div class="note">아직 저장된 분석이 없습니다. 조건을 입력하고 분석 저장을 누르세요.</div>`}
+$("save").onclick=()=>{
+ const title=$("title").value.trim(),nick=$("nick").value.trim();
+ if(!title||!nick){$("saveMsg").textContent="제목과 닉네임을 먼저 입력해 주세요.";return}
+ const d=new Date(),date=d.toLocaleString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+ const vals={};IDS.concat(["type","kind"]).forEach(id=>vals[id]=$(id).value);
+ const a=readAll();a.unshift({title,nick,type:$("type").value,kind:$("kind").value,date,vals,res:R});
+ $("saveMsg").textContent=writeAll(a)?"저장했습니다. "+date:"브라우저 저장이 막혀 있어 이 화면을 닫기 전까지만 보관됩니다.";
+ render()};
+$("list").onclick=e=>{const t=e.target,a=readAll();
+ if(t.dataset.d!==undefined){a.splice(+t.dataset.d,1);writeAll(a);render()}
+ if(t.dataset.l!==undefined){const r=a[+t.dataset.l];Object.entries(r.vals).forEach(([k,v])=>$(k).value=v);
+  $("title").value=r.title;$("nick").value=r.nick;calc();window.scrollTo({top:0,behavior:"smooth"})}};
+calc();render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
 </html>
